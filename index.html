@@ -1,10 +1,26 @@
-<div id="rive-container" style="width:500px; height:500px;"></div>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rive Hello World</title>
+  </head>
+  <body>
+    <canvas id="canvas" width="500" height="500"></canvas>
 
-<script src="https://unpkg.com/@rive-app/canvas@latest"></script>
-<script>
-  const rive = new Rive({
-    src: "proxplain_film.riv",  // file in same repo
-    canvas: document.getElementById("rive-container"),
-    autoplay: true,
-  });
-</script>
+    <script src="https://unpkg.com/@rive-app/canvas"></script>
+    <script>
+      const r = new rive.Rive({
+        src: "https://shanicewijnans.github.io/riv-hosting/proxplain_film.riv",
+        canvas: document.getElementById("canvas"),
+        autoplay: true,
+        // artboard: "Arboard", // Optional. If not supplied the default is selected
+        stateMachines: "SM",
+        onLoad: () => {
+          // Ensure the drawing surface matches the canvas size and device pixel ratio
+          r.resizeDrawingSurfaceToCanvas();
+        },
+      });
+    </script>
+  </body>
+</html>
