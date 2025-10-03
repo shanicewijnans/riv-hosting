@@ -1,1 +1,10 @@
+<div id="rive-container" style="width:500px; height:500px;"></div>
 
+<script src="https://unpkg.com/@rive-app/canvas@latest"></script>
+<script>
+  const rive = new Rive({
+    src: "proxplain_film.riv",  // file in same repo
+    canvas: document.getElementById("rive-container"),
+    autoplay: true,
+  });
+</script>
